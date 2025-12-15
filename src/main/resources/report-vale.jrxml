@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.21.2.final using JasperReports Library version 6.21.2-8434a0bd7c3bbc37cbf916f2968d35e4b165821a  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="listado-vales" pageWidth="612" pageHeight="792" columnWidth="612" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="620887ee-1a76-4af7-9457-855194ddc138">
+    <property name="com.jaspersoft.studio.data.defaultdataadapter" value="NO_DATA_ADAPTER"/>
+    <parameter name="p_background_vale" class="java.lang.String"/>
+    <parameter name="p_logo_vale" class="java.lang.String"/>
+    <queryString>
+        <![CDATA[]]>
+    </queryString>
+    <field name="beneficiario" class="java.lang.String"/>
+    <field name="retenerFactura" class="java.lang.Boolean"/>
+    <field name="fechaVigencia" class="java.lang.String"/>
+    <field name="importeTotal" class="java.math.BigDecimal"/>
+    <field name="identificadorVale" class="java.lang.String"/>
+    <field name="monedaDescripcion" class="java.lang.String"/>
+    <field name="monedaAbreviado" class="java.lang.String"/>
+    <field name="empresa" class="java.lang.String"/>
+    <field name="importeLiteral" class="java.lang.String"/>
+    <field name="hashCode" class="java.lang.String"/>
+    <field name="fechaEmision" class="java.lang.String"/>
+    <detail>
+        <band height="264" splitType="Stretch">
+            <image scaleImage="FillFrame" onErrorType="Blank">
+                <reportElement x="0" y="0" width="613" height="264" uuid="e636afc9-cf18-468a-b93b-58cb525ff45d">
+                    <property name="com.jaspersoft.studio.unit.width" value="cm"/>
+                    <property name="com.jaspersoft.studio.unit.height" value="cm"/>
+                </reportElement>
+                <imageExpression><![CDATA["/home/ruddy/dev/jasper-report-rest/src/main/resources/modelo_vale.png"]]></imageExpression>
+            </image>
+            <frame>
+                <reportElement x="0" y="0" width="613" height="264" uuid="9dd25e06-c3c4-46cb-95af-b977894b41ba">
+                    <property name="com.jaspersoft.studio.unit.height" value="cm"/>
+                    <property name="com.jaspersoft.studio.unit.width" value="cm"/>
+                </reportElement>
+                <textField>
+                    <reportElement isPrintRepeatedValues="false" mode="Opaque" x="399" y="15" width="196" height="23" isPrintWhenDetailOverflows="true" forecolor="#000000" backcolor="rgba(255, 255, 255, 0.0)" uuid="b6b98d30-0568-42f2-a1ff-df6b0a1d0fdb">
+                        <property name="com.jaspersoft.studio.unit.y" value="px"/>
+                        <property name="com.jaspersoft.studio.unit.x" value="px"/>
+                        <property name="com.jaspersoft.studio.unit.width" value="px"/>
+                        <property name="com.jaspersoft.studio.unit.height" value="px"/>
+                        <printWhenExpression><![CDATA[$F{retenerFactura} != null]]></printWhenExpression>
+                    </reportElement>
+                    <textElement textAlignment="Center" verticalAlignment="Middle">
+                        <font fontName="SansSerif" size="13" isBold="false"/>
+                    </textElement>
+                    <textFieldExpression><![CDATA[$F{retenerFactura}? "RETENER FACTURA":""]]></textFieldExpression>
+                </textField>
+                <textField>
+                    <reportElement x="427" y="42" width="168" height="23" forecolor="#000000" uuid="1e64e29a-2b8a-476e-b17d-8a0b738a328a">
+                        <property name="com.jaspersoft.studio.unit.y" value="px"/>
+                        <property name="com.jaspersoft.studio.unit.height" value="px"/>
+                        <property name="com.jaspersoft.studio.unit.x" value="px"/>
+                        <property name="com.jaspersoft.studio.unit.width" value="px"/>
+                    </reportElement>
+                    <textElement textAlignment="Center" verticalAlignment="Middle">
+                        <font fontName="SansSerif" size="13" isBold="false"/>
+                    </textElement>
+                    <textFieldExpression><![CDATA["NÂ° "+$F{identificadorVale}]]></textFieldExpression>
+                </textField>
+                <textField>
+                    <reportElement mode="Opaque" x="469" y="69" width="127" height="23" forecolor="#030000" backcolor="rgba(255, 255, 255, 0.0)" uuid="3322f567-ab8e-4916-b952-259b965d3b21">
+                        <property name="com.jaspersoft.studio.unit.y" value="px"/>
+                        <property name="com.jaspersoft.studio.unit.x" value="px"/>
+                        <property name="com.jaspersoft.studio.unit.width" value="px"/>
+                        <property name="com.jaspersoft.studio.unit.height" value="px"/>
+                        <property name="com.jaspersoft.studio.unit.firstLineIndent" value="px"/>
+                        <property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
+                    </reportElement>
+                    <textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
+                        <font fontName="SansSerif" size="13" isBold="false"/>
+                        <paragraph firstLineIndent="10" rightIndent="10"/>
+                    </textElement>
+                    <textFieldExpression><![CDATA[(new java.text.DecimalFormat("#,##0.00", new java.text.DecimalFormatSymbols(java.util.Locale.US))).format($F{importeTotal}) + " "+$F{monedaAbreviado}]]></textFieldExpression>
+                </textField>
+                <textField>
+                    <reportElement x="120" y="48" width="307" height="15" forecolor="#030000" uuid="77c394a1-466f-4a95-852c-e42a164999ed">
+                        <property name="com.jaspersoft.studio.unit.x" value="px"/>
+                        <property name="com.jaspersoft.studio.unit.y" value="px"/>
+                        <property name="com.jaspersoft.studio.unit.height" value="px"/>
+                        <property name="com.jaspersoft.studio.unit.width" value="px"/>
+                    </reportElement>
+                    <textElement textAlignment="Left" verticalAlignment="Middle">
+                        <font fontName="SansSerif" size="9" isBold="false"/>
+                    </textElement>
+                    <textFieldExpression><![CDATA["VÃLIDO HASTA "+($F{fechaVigencia}==null?"":$F{fechaVigencia})]]></textFieldExpression>
+                </textField>
+                <componentElement>
+                    <reportElement x="471" y="97" width="125" height="120" uuid="7323f5d0-6539-450e-af91-8c2f82834604">
+                        <property name="com.jaspersoft.studio.unit.width" value="px"/>
+                        <property name="com.jaspersoft.studio.unit.height" value="px"/>
+                    </reportElement>
+                    <jr:QRCode xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+                        <jr:codeExpression><![CDATA[$F{hashCode}]]></jr:codeExpression>
+                    </jr:QRCode>
+                </componentElement>
+                <textField>
+                    <reportElement x="120" y="68" width="280" height="24" forecolor="#000000" uuid="75a031c8-7959-4dfa-b5fc-a1c6611b62d3">
+                        <property name="com.jaspersoft.studio.unit.y" value="px"/>
+                        <property name="com.jaspersoft.studio.unit.x" value="px"/>
+                        <property name="com.jaspersoft.studio.unit.width" value="px"/>
+                        <property name="com.jaspersoft.studio.unit.height" value="px"/>
+                    </reportElement>
+                    <textElement textAlignment="Left" verticalAlignment="Middle">
+                        <font fontName="SansSerif" size="11" isBold="false"/>
+                    </textElement>
+                    <textFieldExpression><![CDATA[$F{fechaEmision}]]></textFieldExpression>
+                </textField>
+                <textField textAdjust="ScaleFont">
+                    <reportElement x="119" y="97" width="345" height="22" forecolor="#000000" uuid="8b08ab7e-c7c7-4fcc-85a2-a852f690f44e">
+                        <property name="com.jaspersoft.studio.unit.y" value="px"/>
+                        <property name="com.jaspersoft.studio.unit.x" value="px"/>
+                        <property name="com.jaspersoft.studio.unit.width" value="px"/>
+                        <property name="com.jaspersoft.studio.unit.height" value="px"/>
+                    </reportElement>
+                    <textElement textAlignment="Left" verticalAlignment="Middle" markup="none">
+                        <font fontName="SansSerif" size="11" isBold="false"/>
+                    </textElement>
+                    <textFieldExpression><![CDATA[$F{beneficiario}]]></textFieldExpression>
+                </textField>
+                <textField textAdjust="ScaleFont">
+                    <reportElement x="119" y="125" width="344" height="24" forecolor="#000000" uuid="64c81ffe-a50d-4cf0-bdd3-e4aac0ecd7bb">
+                        <property name="com.jaspersoft.studio.unit.y" value="px"/>
+                        <property name="com.jaspersoft.studio.unit.x" value="px"/>
+                        <property name="com.jaspersoft.studio.unit.width" value="px"/>
+                        <property name="com.jaspersoft.studio.unit.height" value="px"/>
+                    </reportElement>
+                    <textElement textAlignment="Left" verticalAlignment="Middle">
+                        <font fontName="SansSerif" size="11" isBold="false"/>
+                    </textElement>
+                    <textFieldExpression><![CDATA[$F{empresa}==null?"":$F{empresa}]]></textFieldExpression>
+                </textField>
+                <textField>
+                    <reportElement x="119" y="154" width="344" height="22" forecolor="#000000" uuid="f47feeb1-09a0-4b55-acb0-aa35bb88aa71">
+                        <property name="com.jaspersoft.studio.unit.y" value="px"/>
+                        <property name="com.jaspersoft.studio.unit.x" value="px"/>
+                        <property name="com.jaspersoft.studio.unit.width" value="px"/>
+                        <property name="com.jaspersoft.studio.unit.height" value="px"/>
+                    </reportElement>
+                    <textElement textAlignment="Left" verticalAlignment="Middle">
+                        <font fontName="SansSerif" size="11" isBold="false"/>
+                    </textElement>
+                    <textFieldExpression><![CDATA[$F{importeLiteral}+" "+$F{monedaDescripcion}]]></textFieldExpression>
+                </textField>
+                <image scaleImage="RetainShape" hAlign="Center" vAlign="Middle" isUsingCache="false" onErrorType="Blank">
+                    <reportElement x="16" y="181" width="104" height="74" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" uuid="3f7a481d-b3f4-4638-b70f-de0d905d12d9">
+                        <property name="com.jaspersoft.studio.unit.width" value="px"/>
+                        <property name="com.jaspersoft.studio.unit.height" value="px"/>
+                        <printWhenExpression><![CDATA[$P{p_logo_vale}!=null]]></printWhenExpression>
+                    </reportElement>
+                    <graphicElement fill="Solid"/>
+                    <imageExpression><![CDATA[javax.imageio.ImageIO.read(new java.io.ByteArrayInputStream(java.util.Base64.getDecoder().decode((java.lang.String)$P{p_logo_vale})))]]></imageExpression>
+                </image>
+                <componentElement>
+                    <reportElement x="120" y="181" width="342" height="66" forecolor="#030000" uuid="7b681b73-a38d-48af-a757-cd25e974c12c">
+                        <property name="com.jaspersoft.studio.unit.barWidth" value="px"/>
+                        <property name="com.jaspersoft.studio.unit.barHeight" value="px"/>
+                        <property name="com.jaspersoft.studio.unit.height" value="px"/>
+                        <property name="com.jaspersoft.studio.unit.width" value="px"/>
+                    </reportElement>
+                    <jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code128" drawText="true" checksumRequired="true" barWidth="0" barHeight="75" rotation="None">
+                        <jr:codeExpression><![CDATA[$F{hashCode}]]></jr:codeExpression>
+                    </jr:barbecue>
+                </componentElement>
+                <textField textAdjust="ScaleFont">
+                    <reportElement key="" positionType="FixRelativeToBottom" mode="Opaque" x="120" y="247" width="342" height="8" isPrintWhenDetailOverflows="true" backcolor="#FFFFFF" uuid="88fd8741-05a0-485a-a756-e4de881baf6c">
+                        <property name="com.jaspersoft.studio.unit.height" value="px"/>
+                    </reportElement>
+                    <textElement textAlignment="Center" verticalAlignment="Bottom" markup="html">
+                        <font fontName="SansSerif" size="4" isBold="true"/>
+                        <paragraph lineSpacing="Single" lineSpacingSize="2.0"/>
+                    </textElement>
+                    <textFieldExpression><![CDATA[$F{hashCode}]]></textFieldExpression>
+                </textField>
+            </frame>
+        </band>
+    </detail>
+</jasperReport>

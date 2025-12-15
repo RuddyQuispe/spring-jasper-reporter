@@ -1,0 +1,5 @@
+spring:
+  application:
+    name: jasper-report-rest
+server:
+  port: 8080
